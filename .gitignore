@@ -1,0 +1,22 @@
+# Build outputs and local caches
+bin/
+obj/
+dist/
+.dotnet-home/
+__pycache__/
+*.py[cod]
+*.log
+
+# Local signing material and machine-specific settings
+*.keystore
+*.jks
+*.pfx
+*.p12
+local.settings.json
+appsettings.Development.json
+
+# Extracted or downloaded proprietary app packages
+*.apk
+*.aab
+smitch_apk/
+
