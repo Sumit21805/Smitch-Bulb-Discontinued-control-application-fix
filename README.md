@@ -1,27 +1,15 @@
-# Smitch local bulb controller
+# Smitch V4 — native app and local controller
 
-Independent local-network control software for compatible Smitch SB-161001
-RGB+CCT bulbs. It communicates directly with the bulb over the bulb's Wi-Fi
-network; the cloud service is not required.
+V4 contains the portrait Android app, Windows MAUI app source, the V3 web controller, and a bundled developer-tools server. The launcher uses the local `dev-tools` folder, so it does not require the original `D:\antigravity` directory.
 
-## Version branches
+## Run the native app
 
-- `v2-local-controller` — standalone local controller and firmware follow-up.
-- `v3-luma-controller` — V3 web interface and local command backend.
-- `v4-app` — V4 Android/Windows app and its bundled V3 interface.
+Open `SmitchV4App/SmitchV4App.csproj` in Visual Studio with the .NET MAUI workload installed. Build for Android or Windows. For Android, install the generated APK and connect the phone to the bulb Wi-Fi network before refreshing.
 
-The earlier V1 source was not present in the supplied project folders, so this
-repository does not claim to contain a V1 branch. Each version branch is a
-separate snapshot; use `main` for the version index and publication notes.
+## Run the local web hub
 
-## Important limits
+Install Python 3, then run `python server.py` from this folder. Open `http://127.0.0.1:8003`; choosing the launch action starts the V3 and developer-tools services. V3 runs on port 8011 and developer tools on port 8000.
 
-The bulb's local TCP path does not report authoritative color, power, or
-firmware state. A successful write means the local socket accepted the command,
-not that the light physically changed. Recovery commands can change bulb
-behavior; use them only when needed.
+The root `dist/` folder is intentionally not committed. Build artifacts and signing keys should be generated locally; never publish a private Android signing key. The previous Android APK was signed with a debug key and is suitable for sideload testing, not Play Store publication. A production Android release needs an owner-controlled release keystore and the same key for future updates.
 
-This project is not affiliated with Smitch. The `LICENSE` covers original
-project code only. Third-party and font notices are in
-[`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
-
+The bulb's TCP endpoint cannot confirm its physical color or power state. This is an independent community project, not affiliated with Smitch. See the root `LICENSE` and `THIRD-PARTY-NOTICES.md`.

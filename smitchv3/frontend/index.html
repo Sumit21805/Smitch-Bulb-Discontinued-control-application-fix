@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>LUMA — Smitch SB-161001 Local Controller</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+  <div class="app-background-glow" id="ambientGlow"></div>
+
+  <div class="app-wrapper">
+    <!-- Top Navigation Bar -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-symbol">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>LUMA</h1>
+          <span class="device-model">Smitch SB-161001</span>
+        </div>
+      </div>
+
+      <div class="connection-status-pill" id="statusPill" title="Click to open connection settings">
+        <span class="status-indicator" id="statusDot"></span>
+        <span class="status-label" id="statusLabel">Offline</span>
+        <span class="bulb-ip-label" id="ipBadge">No IP</span>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="openSettingsBtn" title="Connection Settings & Network Scanner">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Controller Card -->
+    <main class="controller-card">
+      <!-- Mode Toggle Switcher -->
+      <div class="mode-tabs-container">
+        <div class="mode-tabs">
+          <button class="mode-tab active" id="tabRgb" data-mode="rgb">
+            <span class="tab-icon rgb-icon"></span>
+            <span>RGB Colour</span>
+          </button>
+          <button class="mode-tab" id="tabWhite" data-mode="white">
+            <span class="tab-icon white-icon"></span>
+            <span>Pure White (CCT)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Centre Interactive Controls -->
+      <div class="control-viewport">
+        <!-- VIEW 1: RGB Colour Wheel (Mode A) -->
+        <div class="mode-view active" id="rgbView">
+          <div class="color-wheel-wrapper">
+            <div class="wheel-canvas-container">
+              <canvas id="colorWheelCanvas" width="340" height="340"></canvas>
+              <div class="wheel-pointer" id="wheelPointer"></div>
+            </div>
+          </div>
+
+          <!-- Color Value Preview Badge -->
+          <div class="color-preview-bar">
+            <div class="preview-swatch" id="colorSwatch"></div>
+            <div class="preview-info">
+              <span class="preview-hex" id="hexCode">#000080</span>
+              <span class="preview-details" id="colorDetails">H: 340° &bull; S: 100%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 2: Pure White Temperature Dial (Mode B) -->
+        <div class="mode-view" id="whiteView">
+          <div class="white-dial-wrapper">
+            <div class="dial-canvas-container">
+              <canvas id="whiteDialCanvas" width="340" height="340"></canvas>
+              <div class="dial-center-display">
+                <span class="kelvin-value" id="kelvinValue">4000 K</span>
+                <span class="kelvin-label" id="kelvinLabel">Neutral White</span>
+                <span class="mired-value" id="miredValue">250 Mireds</span>
+              </div>
+              <div class="dial-knob" id="dialKnob"></div>
+            </div>
+          </div>
+
+          <!-- Quick White Presets -->
+          <div class="cct-quick-select">
+            <button class="cct-btn" data-kelvin="2700">
+              <span class="cct-dot warm"></span>
+              <span>Warm (2700K)</span>
+            </button>
+            <button class="cct-btn active" data-kelvin="4000">
+              <span class="cct-dot neutral"></span>
+              <span>Neutral (4000K)</span>
+            </button>
+            <button class="cct-btn" data-kelvin="6500">
+              <span class="cct-dot cool"></span>
+              <span>Cool (6500K)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Global Controls: Brightness Slider & Power Button -->
+      <section class="global-controls">
+        <div class="v3-quick-colors">
+          <span>Quick colors</span>
+          <button data-v3-color="#000080" title="Dark blue">Dark blue</button>
+          <button data-v3-color="#0000FF" title="Blue">Blue</button>
+          <button data-v3-color="#00FF00" title="Green">Green</button>
+          <button data-v3-color="#FFFFFF" title="White">White</button>
+        </div>
+        <div class="brightness-card">
+          <div class="brightness-header">
+            <div class="label-group">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+              <span>Brightness</span>
+            </div>
+            <span class="brightness-value" id="brightnessPercent">80%</span>
+          </div>
+
+          <div class="slider-track-container">
+            <input type="range" min="1" max="100" value="80" class="brightness-slider" id="brightnessSlider">
+          </div>
+
+          <div class="quick-levels">
+            <button class="level-chip" data-val="10">10%</button>
+            <button class="level-chip" data-val="25">25%</button>
+            <button class="level-chip" data-val="50">50%</button>
+            <button class="level-chip" data-val="75">75%</button>
+            <button class="level-chip" data-val="100">100%</button>
+          </div>
+        </div>
+
+        <!-- Power Toggle Button -->
+        <div class="power-bar">
+          <button class="power-toggle-btn on" id="powerBtn">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+              <line x1="12" y1="2" x2="12" y2="12"></line>
+            </svg>
+            <span id="powerBtnText">Bulb is ON</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Presets & Favorites Section -->
+      <section class="presets-section">
+        <div class="presets-header">
+          <span>Palette & Presets</span>
+          <button class="add-preset-btn" id="savePresetBtn" title="Save current colour/white as custom preset">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Save Current</span>
+          </button>
+        </div>
+
+        <div class="preset-swatches-scroll" id="presetSwatches">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+      <section class="v3-recovery">
+        <div><strong>Bulb recovery</strong><p>These are the APK restart commands. The firmware follow-up stopped the cycling on your bulb.</p></div>
+        <div class="v3-recovery-actions"><button id="v3Restart">Run model recovery</button><button id="v3Followup">Send firmware follow-up</button></div>
+      </section>
+      <section class="v3-command-status">
+        <span id="v3CommandStatus">No command sent</span>
+        <pre id="v3CommandLog">Commands are sent once over the bulb's local TCP connection. The device does not return a confirmed color or power state.</pre>
+      </section>
+    </main>
+
+    <!-- Footer Hardware Info -->
+  <footer class="app-footer">
+  <span>Smitch SB-161001 &bull; local Wi-Fi TCP control &bull; v3 merged interface</span>
+    </footer>
+  </div>
+
+  <!-- Settings & IP Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Connection & Hardware Settings</h2>
+        <button class="close-btn" id="closeSettingsBtn">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="bulbIpInput">Smitch Bulb IP Address</label>
+          <div class="input-with-action">
+            <input type="text" id="bulbIpInput" placeholder="e.g. 10.91.240.125 or 192.168.43.50">
+            <button class="primary-btn" id="testConnBtn">Test Connection</button>
+          </div>
+          <p class="field-hint">Since your bulb is on your Android Hotspot, check your phone's <em>Hotspot & Tethering &rarr; Connected Devices</em> for the bulb's assigned IP.</p>
+        </div>
+
+        <!-- Connection Test Diagnostic Output -->
+        <div class="test-result-box" id="testResultBox">
+          <div class="diagnostic-header">
+            <span class="diag-status" id="diagStatus">Not Tested</span>
+          </div>
+          <p class="diag-message" id="diagMessage">Enter the bulb's IP address and click 'Test Connection'.</p>
+        </div>
+
+        <!-- Subnet Scanner Tool -->
+        <div class="scanner-section">
+          <div class="scanner-header">
+            <h3>Android Hotspot Subnet Scanner</h3>
+            <button class="secondary-btn" id="scanNetworkBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <span>Scan Network</span>
+            </button>
+          </div>
+          <p class="scanner-hint">Automatically searches the hotspot subnet (<span id="detectedSubnet">10.91.240.0/24</span>) for responding bulbs.</p>
+          <div class="scan-results-list" id="scanResultsList">
+            <span class="empty-results">No scan performed yet</span>
+          </div>
+        </div>
+
+        <!-- Mock / Simulation Mode Toggle -->
+        <div class="mock-toggle-box">
+          <div class="mock-toggle-info">
+            <strong>Simulation / Mock Mode</strong>
+            <p>Use without physical bulb hardware to test all UI interactions, color wheel, temperature dial, and presets.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="mockModeToggle">
+            <span class="slider round"></span>
+          </label>
+        </div>
+
+        <!-- Hardware & Firmware Information Accordion -->
+        <details class="tasmota-info-accordion">
+          <summary>Smitch SB-161001 Hardware Reference</summary>
+          <div class="tasmota-details-content">
+            <p>Model: <strong>Smitch SB-161001 (10W B22 RGB+CCT)</strong></p>
+            <p>Template configuration:</p>
+            <pre><code>{"NAME":"Smitch SB161001 - B22","GPIO":[0,0,0,0,416,419,0,0,417,420,418,0,0,0],"FLAG":0,"BASE":18}</code></pre>
+            <p class="channel-breakdown">
+              <strong>Channel Mapping:</strong><br>
+              &bull; GPIO4: PWM1 (Red)<br>
+              &bull; GPIO12: PWM2 (Green)<br>
+              &bull; GPIO14: PWM3 (Blue)<br>
+              &bull; GPIO5: PWM4 (Cold White)<br>
+              &bull; GPIO13: PWM5 (Warm White)
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="modal-footer">
+        <button class="primary-btn full-width" id="saveSettingsBtn">Save & Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/assets/js/color-wheel.js"></script>
+  <script src="/assets/js/white-dial.js"></script>
+  <script src="/assets/js/presets.js"></script>
+  <script src="/assets/js/app.js"></script>
+</body>
+</html>
