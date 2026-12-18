@@ -5,7 +5,7 @@ This is a fresh standalone local controller. It does not modify or start LUMA.
 1. Connect the laptop to the bulb's Wi-Fi AP / hotspot (for this bulb: Smitch_v152).
 2. Open PowerShell and run:
 
-   cd "$env:USERPROFILE\OneDrive\Documents\ChatGPT\win lighting\SmitchLocalCopy"
+   cd .\dev-tools
    python .\server.py
 
 3. Open http://localhost:8000
