@@ -8,14 +8,14 @@ here or the Smitch name and marks.
 
 The V4 Android app bundles Plus Jakarta Sans font files. The font is copyright
 2020 The Plus Jakarta Sans Project Authors and is distributed under the SIL
-Open Font License, version 1.1. Its license is available at:
-https://github.com/google/fonts/blob/main/ofl/plusjakartasans/OFL.txt
+Open Font License, version 1.1. The license text is included at
+[`licenses/OFL-1.1-Plus-Jakarta-Sans.txt`](licenses/OFL-1.1-Plus-Jakarta-Sans.txt).
 
 ## Open Sans
 
 The MAUI template font files are Open Sans. The font is distributed under the
-SIL Open Font License, version 1.1. Its license is available at:
-https://github.com/google/fonts/blob/main/ofl/opensans/OFL.txt
+SIL Open Font License, version 1.1. The license text is included at
+[`licenses/OFL-1.1-Open-Sans.txt`](licenses/OFL-1.1-Open-Sans.txt).
 
 ## Microsoft .NET MAUI
 
